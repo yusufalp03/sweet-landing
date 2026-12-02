@@ -4,49 +4,290 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SweetMeet — Sayfa bulunamadı</title>
-<meta name="description" content="SweetMeet: ilgi alanlarınla eşleştiğin tanışma uygulaması.">
+<meta name="description" content="SweetMeet: ortak ilgi alanların üzerinden sana benzeyen insanlarla tanıştıran mobil uygulama.">
 <style>
-  :root { --bg:#131313; --surface:#1e1e1e; --primary:#53E076; --secondary:#FFB1C4; --text:#f2f2f2; --muted:#a5a5a5; }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  body {
-    background:var(--bg); color:var(--text);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px;
+  :root {
+    --deep: #0b0f15;
+    --bg: #0f141c;
+    --card: #151c27;
+    --raised: #1d2635;
+    --raised-hover: #242f42;
+    --hairline: rgba(232, 237, 245, 0.08);
+    --hairline-strong: rgba(232, 237, 245, 0.14);
+    --text: #e8edf5;
+    --text-2: #9ea9ba;
+    --muted: #768296;
+    --accent: #53e076;
+    --accent-hover: #64e684;
+    --on-accent: #052910;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .card {
-    background:var(--surface); border-radius:24px; padding:40px 32px;
-    max-width:420px; width:100%; text-align:center;
-    box-shadow:0 8px 40px rgba(0,0,0,.5);
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    line-height: 22px;
+    -webkit-font-smoothing: antialiased;
   }
-  .logo { font-size:56px; line-height:1; }
-  h1 { font-size:28px; margin:16px 0 4px; }
-  h1 .accent { color:var(--primary); }
-  .tagline { color:var(--secondary); font-size:15px; margin-bottom:20px; }
-  p.body { color:var(--muted); font-size:15px; line-height:1.6; margin-bottom:28px; }
-  .cta {
-    display:block; background:var(--primary); color:#0a0a0a; text-decoration:none;
-    font-weight:700; font-size:17px; padding:16px; border-radius:999px; margin-bottom:12px;
+
+  .shell {
+    min-height: 100svh;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+    display: flex;
+    flex-direction: column;
   }
-  .cta.secondary { background:transparent; color:var(--primary); border:1px solid var(--primary); }
-  .links { color:var(--muted); font-size:12px; margin-top:20px; }
-  .links a { color:var(--muted); }
+
+  .topbar {
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 17px;
+    line-height: 1;
+    font-weight: 500;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .nav-link {
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: 14px;
+    line-height: 20px;
+    transition: color 150ms var(--ease);
+  }
+
+  .nav-link:hover { color: var(--text); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 140ms var(--ease);
+  }
+
+  .btn:active { transform: scale(0.98); }
+
+  .btn:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  .btn-sm {
+    height: 36px;
+    padding: 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--hairline-strong);
+  }
+
+  .btn-sm:hover { background: var(--raised-hover); }
+
+  .btn-primary {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+    line-height: 20px;
+    background: var(--accent);
+    color: var(--on-accent);
+    border: 1px solid transparent;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  }
+
+  .btn-primary:hover { background: var(--accent-hover); }
+
+  .btn-secondary {
+    height: 44px;
+    padding: 0 20px;
+    font-size: 15px;
+    line-height: 20px;
+    background: var(--raised);
+    color: var(--text);
+    border: 1px solid var(--hairline);
+  }
+
+  .btn-secondary:hover {
+    background: var(--raised-hover);
+    border-color: var(--hairline-strong);
+  }
+
+  .main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px 0;
+  }
+
+  /* Dış kart 16px yarıçap, 24px dolgu; iç butonlar 10px kontrol yarıçapı */
+  .status-card {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border: 1px solid var(--hairline);
+    border-radius: 16px;
+    padding: 32px;
+  }
+
+  .code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 12px;
+    line-height: 16px;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 500;
+    color: var(--text);
+    margin-bottom: 12px;
+  }
+
+  .body {
+    font-size: 15px;
+    line-height: 24px;
+    color: var(--text-2);
+    margin-bottom: 24px;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .store-note {
+    padding-top: 16px;
+    border-top: 1px solid var(--hairline);
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  .store-note a {
+    color: var(--text-2);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 150ms var(--ease);
+  }
+
+  .store-note a:hover { color: var(--text); }
+
+  .footer {
+    min-height: 56px;
+    padding: 16px 0;
+    border-top: 1px solid var(--hairline);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    line-height: 20px;
+    color: var(--muted);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .footer-links a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 150ms var(--ease);
+  }
+
+  .footer-links a:hover { color: var(--text-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn, .nav-link, .store-note a, .footer-links a { transition: none; }
+  }
+
+  @media (max-width: 640px) {
+    .shell { padding: 0 20px; }
+    .status-card { padding: 24px; }
+    .actions { flex-direction: column; }
+    .actions .btn { width: 100%; }
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="logo">💚</div>
-  <h1>SweetMeet<span class="accent"></span></h1>
-  <div class="tagline">Aradığın sayfa bulunamadı</div>
-  <p class="body">
-    Bağlantı eski olabilir ya da taşınmış olabilir. Uygulamayı açabilir veya
-    ana sayfaya dönebilirsin.
-  </p>
-  <a class="cta" href="sweet://u/">Uygulamayı aç</a>
-  <a class="cta secondary"
-     href="https://play.google.com/store/apps/details?id=com.sweet.music">Google Play'den indir</a>
-  <div class="links">
-    <a href="./">Ana sayfa</a> · <a href="privacy.html">Gizlilik Politikası</a> · <a href="terms.html">Kullanım Koşulları</a>
-  </div>
+<div class="shell">
+  <header class="topbar">
+    <a class="brand" href="./">
+      <svg width="22" height="16" viewBox="0 0 22 16" fill="none" aria-hidden="true">
+        <circle cx="8" cy="8" r="6.5" stroke="#53e076" stroke-width="1.5"/>
+        <circle cx="14" cy="8" r="6.5" stroke="#9ea9ba" stroke-width="1.5"/>
+        <path d="M11 2.45a6.5 6.5 0 0 1 0 11.1 6.5 6.5 0 0 1 0-11.1Z" fill="rgba(83,224,118,0.22)"/>
+      </svg>
+      <span>SweetMeet</span>
+    </a>
+    <nav class="nav-actions" aria-label="Üst menü">
+      <a class="nav-link" href="./">Ana sayfa</a>
+      <a class="btn btn-sm" href="teste-katil.html">Teste katıl</a>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="status-card">
+      <div class="code">404</div>
+      <h1>Aradığın sayfa bulunamadı</h1>
+      <p class="body">
+        Bağlantı eski olabilir ya da taşınmış olabilir. Yüklüyse doğrudan
+        uygulamayı açabilir veya ana sayfaya dönebilirsin.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="sweet://u/">Uygulamayı aç</a>
+        <a class="btn btn-secondary" href="./">Ana sayfaya dön</a>
+      </div>
+      <div class="store-note">
+        Uygulama telefonunda yüklü değilse <a href="https://play.google.com/store/apps/details?id=com.sweet.music">Google Play'den indir</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <span>SweetMeet · Yalnızca Android · 18+</span>
+    <div class="footer-links">
+      <a href="privacy.html">Gizlilik Politikası</a>
+      <a href="terms.html">Kullanım Koşulları</a>
+      <a href="child-safety.html">Çocuk Güvenliği</a>
+    </div>
+  </footer>
 </div>
 </body>
 </html>
